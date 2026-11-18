@@ -147,9 +147,9 @@ Add each new skill under `skills/<skill-name>/SKILL.md`. See [the contribution g
 
 ## Source and license / 来源与许可
 
-The selected skills come from [Cursor's pstack](https://github.com/cursor/plugins/tree/main/pstack). ADI selected and adapted them for this collection. See [upstream provenance](./upstream/SOURCE.md) for the source commit and local adaptations.
+The selected skills come from [Cursor's pstack](https://github.com/cursor/plugins/tree/main/pstack). ADI selected and adapted them for this collection. See [upstream provenance](./upstream/SOURCE.md) for the source commits and local adaptations, and [the version ledger](./upstream/VERSIONS.md) for each ADI release's pstack version, synced skills, and deferred changes.
 
-本集合由 ADI 从 [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack) 精选并适配。源提交及本地调整见[上游来源说明](./upstream/SOURCE.md)。
+本集合由 ADI 从 [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack) 精选并适配。源提交及本地调整见[上游来源说明](./upstream/SOURCE.md)；每个 ADI 版本对应的 pstack 版本、同步技能和暂缓项见[上游版本台账](./upstream/VERSIONS.md)。
 
 The upstream MIT license and copyright notice are preserved in [LICENSE](./LICENSE).
 
