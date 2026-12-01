@@ -1,54 +1,73 @@
 # Upstream version ledger / 上游版本台账
 
-Track which pstack release each ADI Skills release was compared against. A pstack update does not automatically change every skill: each release records the actual sync scope and deferred changes.
+Track which upstream commits each ADI Skills release was compared against. An upstream update does not automatically change every skill. Each release records the actual sync scope and deferred changes.
 
-记录每个 ADI Skills 版本对照的 pstack 版本。pstack 更新不代表本地所有技能都会升级；每版都记录实际同步范围和暂缓项。
+记录每个 ADI Skills 版本对照的上游提交。上游更新不代表本地所有技能都会升级；每版记录实际同步范围和暂缓项。
 
-| ADI Skills | Date | pstack | pstack commit | Sync scope |
-| --- | --- | --- | --- | --- |
-| `0.2.0` | 2026-11-10 | `0.15.36` | [`c742dd6`](https://github.com/cursor/plugins/commit/c742dd61706fbacc1b95f1a20b7b988cf096ce6c) | 26-skill baseline; includes the statechart Windows CRLF adaptation. |
-| `0.3.0` | 2026-11-18 | `0.15.43` | [`2f87c85`](https://github.com/cursor/plugins/commit/2f87c854fe3e2fcda44ca86b46ede35aad3c46b7) | Syncs `statechart` only. Other upstream changes are deferred. |
+| ADI Skills | Date | Upstreams | Sync scope |
+| --- | --- | --- | --- |
+| `0.2.0` | 2026-11-10 | pstack `0.15.36` at [`c742dd6`](https://github.com/cursor/plugins/commit/c742dd61706fbacc1b95f1a20b7b988cf096ce6c) | 26-skill baseline, including the statechart Windows CRLF adaptation. |
+| `0.3.0` | 2026-11-18 | pstack `0.15.43` at [`2f87c85`](https://github.com/cursor/plugins/commit/2f87c854fe3e2fcda44ca86b46ede35aad3c46b7) | Syncs `statechart` only. |
+| `0.4.0` | 2026-12-01 | pstack `0.15.50` at [`eb55343`](https://github.com/cursor/plugins/commit/eb55343ae3a4756eb49fee9367d1e870992414b4); Matt Pocock skills at [`fe3b143`](https://github.com/mattpocock/skills/commit/fe3b143d813e0d9f0b22531e4e4c5f239745d643) | Updates `unslop`; replaces `teach`; adds `grill-me`, `grilling`, and `handoff`. |
 
-The latest pstack check was against `cursor/plugins` commit [`93b916d`](https://github.com/cursor/plugins/commit/93b916d4a1e806507e22f4716b352fa91f2b227e), dated 2026-11-17. The `pstack/` directory is unchanged between `2f87c85` and `93b916d`.
+The latest checks were pstack `0.15.50` at `eb55343` and Matt Pocock skills at `fe3b143`, both dated 2026-11-30.
 
-pstack 最近一次核对到 `cursor/plugins` 提交 `93b916d`（2026-11-17）；从 `2f87c85` 到该提交，`pstack/` 目录没有变化。
+最近一次核对为 pstack `0.15.50` 的 `eb55343` 和 Matt Pocock skills 的 `fe3b143`，日期均为 2026-11-30。
 
-## Release 0.3.0 / 0.3.0 版本
-
-## Trigger policy / 触发策略
-
-- Model-invoked: the 13 `principle-*` skills and `bro`. They have no `disable-model-invocation` field, so hosts may select them from their descriptions as well as explicit invocation.
-- Explicit invocation only: skills that perform a whole workflow, investigation, documentation pass, or handoff (`architect`, `arena`, `blast-radius`, `how`, `why`, `teach`, `statechart`, `create-formal-verification-skill`, `technical-writing`, `unslop`, `in-your-own-words`, and `ketchup`).
-- `bro` remains available as an explicit fallback even when automatic selection does not occur.
-
-- 允许模型自动调用：13 个 `principle-*` 技能和 `bro`。它们不再声明 `disable-model-invocation`，宿主可根据描述自动选择，也仍可手动点名。
-- 仅显式调用：会启动整套流程、调查、文档改写或会话交接的技能，包括 `architect`、`arena`、`blast-radius`、`how`、`why`、`teach`、`statechart`、`create-formal-verification-skill`、`technical-writing`、`unslop`、`in-your-own-words` 和 `ketchup`。
-- 自动选择没有发生时，仍可手动调用 `bro`。
-
+## Release 0.4.0 / 0.4.0 版本
 
 Synced / 已同步:
 
-- `statechart`: brings the SANY parse-error diagnostics, Mermaid region rendering fixes, and their regression tests from pstack `0.15.43`.
-- `statechart/scripts/run.ts` keeps ADI's Windows CRLF adaptation. The other eight copied files match upstream `2f87c85`.
+- Cursor pstack `unslop`: copied the current `SKILL.md`, which uses the shorter stable rule list.
+- Matt Pocock `grill-me`, `grilling`, `handoff`, and `teach`: copied the complete skill directories from `fe3b143`, including OpenAI metadata and the four `teach` format references.
+- `grill-me` and `handoff`: changed host-specific "Skill tool" wording to support both named skill invocation and direct `SKILL.md` reading.
+- `grilling`: included as the required dependency of `grill-me`.
 
-`statechart` 同步了 SANY 解析错误诊断、Mermaid 区域图渲染修复及回归测试；`run.ts` 保留 ADI 的 Windows CRLF 适配，其余 8 个文件与上游一致。
+`unslop` 同步了当前精简后的稳定规则列表。Matt Pocock 的四个技能复制了完整目录，包括 OpenAI 元数据和 `teach` 的四份格式参考；`grill-me` 与 `handoff` 改为跨客户端调用说明；`grilling` 作为 `grill-me` 的必要依赖一并加入。
+
+Trigger policy / 触发策略:
+
+- Model-invoked: the 13 `principle-*` skills, `bro`, and `grilling`.
+- Explicit invocation only: `architect`, `arena`, `blast-radius`, `grill-me`, `handoff`, `how`, `why`, `teach`, `statechart`, `create-formal-verification-skill`, `technical-writing`, `unslop`, `in-your-own-words`, and `ketchup`.
+
+- 允许模型自动调用：13 个 `principle-*`、`bro` 和 `grilling`。
+- 仅显式调用：`architect`、`arena`、`blast-radius`、`grill-me`、`handoff`、`how`、`why`、`teach`、`statechart`、`create-formal-verification-skill`、`technical-writing`、`unslop`、`in-your-own-words` 和 `ketchup`。
 
 Deferred / 暂缓:
 
-- `architect`, `how`, and `why` lose investigation, comparison, and checkpoint detail that the ADI workflow still relies on.
-- Other upstream changes mainly shorten skill text or change model routing. They do not justify replacing the current host adaptations in this release.
-- 18 selected skills changed upstream; `statechart` is the only one synchronized in this release.
+- Other pstack-derived skills were not refreshed from pstack `0.15.50` in this release. Their existing cross-client adaptations remain in place until reviewed individually.
+- The earlier pstack-derived `teach` workflow is replaced. Its former host-adaptation reference remains available in Git history.
 
-`architect`、`how`、`why` 的精简会删掉 ADI 工作流仍在使用的调查、方案比较和检查点；其余改动主要是压缩文本或调整模型路由，暂不足以覆盖已有的跨客户端适配。本次收录技能中有 18 个上游发生变化，只同步了 `statechart`。
+本次没有批量刷新其他 pstack 技能。已有跨客户端适配继续保留，待逐个审查；原先由 pstack 派生的 `teach` 已被替换，旧适配说明保留在 Git 历史中。
+
+## Release 0.3.0 / 0.3.0 版本
+
+- `statechart` synchronized to pstack `0.15.43`.
+- `statechart/scripts/run.ts` keeps ADI's Windows CRLF adaptation.
+- Other pstack changes were deferred because some shortened instructions removed investigation and checkpoint detail used by ADI workflows.
+
+- `statechart` 同步到 pstack `0.15.43`，其中 `run.ts` 保留 ADI 的 Windows CRLF 适配。
+- 其他 pstack 改动暂缓，因为部分精简会删掉 ADI 工作流仍在使用的调查和检查点细节。
 
 ## Next comparison / 下次比对
 
-Run from a clean clone of `cursor/plugins`:
+For pstack:
 
-```powershell
-git diff 2f87c854fe3e2fcda44ca86b46ede35aad3c46b7..<new-commit> -- pstack/skills
+```bash
+git clone --filter=blob:none --sparse https://github.com/cursor/plugins.git
+git -C cursor-plugins sparse-checkout set pstack
+git -C cursor-plugins log -1 --format='%H %cs %s'
+git -C cursor-plugins diff eb55343..<new-commit> -- pstack/skills
 ```
 
-Then intersect the changed paths with ADI's selected skill directories, review the full diff for each affected skill, and update `upstream/SOURCE.md` plus this ledger when syncing. Do not use only the pstack version number to infer the change scope; check the commit and paths.
+For Matt Pocock skills:
 
-先取变更路径与 ADI 收录技能的交集，再逐个阅读完整 diff。同步后同时更新 `upstream/SOURCE.md` 和本台账；不要只看 pstack 版本号判断改动范围。
+```bash
+git clone https://github.com/mattpocock/skills.git
+git -C skills log -1 --format='%H %cs %s'
+git -C skills diff fe3b143..<new-commit> -- skills/productivity/grill-me skills/productivity/grilling skills/productivity/handoff skills/productivity/teach
+```
+
+Review changed paths against ADI's selected skills, update `upstream/SOURCE.md` and this ledger, then run the repository validator and installation test before publishing.
+
+先检查变更路径与 ADI 收录技能的交集，再逐个阅读完整 diff。同步后更新 `upstream/SOURCE.md` 和本台账，并在发布前运行仓库校验和临时安装测试。

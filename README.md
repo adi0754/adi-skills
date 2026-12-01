@@ -8,20 +8,20 @@
 <p align="center">先理解，再验证。ADI 精选的 Agent Skills。</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/skills-26-5B5CE2" alt="26 skills" />
+  <img src="https://img.shields.io/badge/skills-29-5B5CE2" alt="29 skills" />
   <img src="https://img.shields.io/badge/install-skills.sh%20%7C%20Claude%20%7C%20Codex-181818" alt="Install with skills.sh, Claude, or Codex" />
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-2E7D32" alt="MIT license" /></a>
 </p>
 
-A curated collection for code investigation, design, verification, and technical communication. ADI selects each skill and keeps the installation simple.
+A curated collection for code investigation, design, verification, technical communication, structured thinking, handoff, and stateful learning. ADI selects each skill and keeps the installation simple.
 
-ADI 精选的代码调研、方案设计、行为验证和技术沟通技能。按需挑选，或一次安装整套。
+ADI 精选的代码调研、方案设计、行为验证、技术沟通、结构化思考、会话交接和持续学习技能。按需挑选，或一次安装整套。
 
 ## Installation / 安装
 
-Pick one method per agent. Plugins include all 26 skills. Use skills.sh to choose individual skills and their dependencies.
+Pick one method per agent. Plugins include all 29 skills. Use skills.sh to choose individual skills and their dependencies.
 
-每个客户端选择一种安装方式。插件包含全部 26 个技能；按需挑选时使用 skills.sh，并同时安装相关依赖。
+每个客户端选择一种安装方式。插件包含全部 29 个技能；按需挑选时使用 skills.sh，并同时安装相关依赖。
 
 ### skills.sh / 全局安装
 
@@ -79,9 +79,12 @@ Codex 会在启动时更新插件。安装后重启 Codex，再新建任务。
 | [`architect`](./skills/architect/SKILL.md) | 在编码前比较多个设计，确定类型、接口和模块边界。 |
 | [`arena`](./skills/arena/SKILL.md) | 需要多个独立候选方案，并按明确标准择优和合并。 |
 | [`blast-radius`](./skills/blast-radius/SKILL.md) | 需要确认一个小改动会不会破坏其他调用方或业务流程。 |
+| [`grill-me`](./skills/grill-me/SKILL.md) | 需要通过连续追问严格检验一个计划、决定或想法。 |
+| [`grilling`](./skills/grilling/SKILL.md) | 需要按决策树一轮一轮追问，直到所有分支都明确。 |
+| [`handoff`](./skills/handoff/SKILL.md) | 需要把当前会话压缩成新 Agent 可直接接手的交接文档。 |
 | [`how`](./skills/how/SKILL.md) | 需要弄清现有系统如何工作、调用链怎样运行、代码属于哪一层。 |
 | [`why`](./skills/why/SKILL.md) | 需要追查某个设计、阈值或历史决策为什么形成。 |
-| [`teach`](./skills/teach/SKILL.md) | 需要真正理解一个改动或子系统，包括现状、原理和历史原因。 |
+| [`teach`](./skills/teach/SKILL.md) | 需要在持续学习工作区中学习一个概念或技能，并积累课程、资料和学习记录。 |
 
 ### Architecture and design / 架构与设计
 
@@ -127,9 +130,9 @@ Codex 会在启动时更新插件。安装后重启 Codex，再新建任务。
 
 ## Dependencies and compatibility / 依赖与兼容性
 
-`create-formal-verification-skill` uses `statechart` to read TLA+ results. `architect` needs `how`, `why`, and `arena`. `teach` needs `how`, `why`, and `unslop`. `technical-writing` needs `unslop`. Plugins include all dependencies. Install them explicitly when selecting individual skills.
+`create-formal-verification-skill` uses `statechart` to read TLA+ results. `architect` needs `how`, `why`, and `arena`. `grill-me` needs `grilling`. `technical-writing` needs `unslop`. Plugins include all dependencies. Install them explicitly when selecting individual skills.
 
-`create-formal-verification-skill` 使用 `statechart` 解读 TLA+ 结果；`architect` 依赖 `how`、`why`、`arena`；`teach` 依赖 `how`、`why`、`unslop`；`technical-writing` 依赖 `unslop`。插件已包含依赖，按需安装时请一并选择。
+`create-formal-verification-skill` 使用 `statechart` 解读 TLA+ 结果；`architect` 依赖 `how`、`why`、`arena`；`grill-me` 依赖 `grilling`；`technical-writing` 依赖 `unslop`。插件已包含依赖，按需安装时请一并选择。
 
 `statechart` needs a compatible TypeScript runtime and TLC. It downloads TLC and Java with `mise` on first use, or accepts `TLA2TOOLS` and `JAVA` from the local environment. `mise` is not bundled.
 
@@ -147,10 +150,10 @@ Add each new skill under `skills/<skill-name>/SKILL.md`. See [the contribution g
 
 ## Source and license / 来源与许可
 
-The selected skills come from [Cursor's pstack](https://github.com/cursor/plugins/tree/main/pstack). ADI selected and adapted them for this collection. See [upstream provenance](./upstream/SOURCE.md) for the source commits and local adaptations, and [the version ledger](./upstream/VERSIONS.md) for each ADI release's pstack version, synced skills, and deferred changes.
+The collection combines selected skills from [Cursor's pstack](https://github.com/cursor/plugins/tree/main/pstack) with productivity skills from [Matt Pocock's skills](https://github.com/mattpocock/skills). ADI selected and adapted them for this collection. See [upstream provenance](./upstream/SOURCE.md) for source commits and local adaptations, and [the version ledger](./upstream/VERSIONS.md) for each release's synced skills and deferred changes.
 
-本集合由 ADI 从 [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack) 精选并适配。源提交及本地调整见[上游来源说明](./upstream/SOURCE.md)；每个 ADI 版本对应的 pstack 版本、同步技能和暂缓项见[上游版本台账](./upstream/VERSIONS.md)。
+本集合由 ADI 从 [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack) 和 [Matt Pocock skills](https://github.com/mattpocock/skills) 精选并适配。源提交及本地调整见[上游来源说明](./upstream/SOURCE.md)；每个版本的同步技能和暂缓项见[上游版本台账](./upstream/VERSIONS.md)。
 
-The upstream MIT license and copyright notice are preserved in [LICENSE](./LICENSE).
+The Cursor pstack MIT license is preserved in [LICENSE](./LICENSE). The Matt Pocock MIT license is preserved in [upstream/LICENSE-MATT-POCOCK](./upstream/LICENSE-MATT-POCOCK).
 
-[LICENSE](./LICENSE) 保留了上游 MIT 许可证及版权声明。
+[LICENSE](./LICENSE) 保留了 Cursor pstack 的 MIT 许可证及版权声明；[upstream/LICENSE-MATT-POCOCK](./upstream/LICENSE-MATT-POCOCK) 保留了 Matt Pocock 的许可证及版权声明。

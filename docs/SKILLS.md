@@ -9,9 +9,12 @@ Use the name to select a skill during installation or invocation. Each link open
 | [`architect`](../skills/architect/SKILL.md) | Compare designs before implementation, then define types, interfaces, and module boundaries. |
 | [`arena`](../skills/arena/SKILL.md) | Generate independent candidates, compare them against a rubric, and synthesize the result. |
 | [`blast-radius`](../skills/blast-radius/SKILL.md) | Find what a change could break beyond its diff, and verify the key safety claim by running code. |
+| [`grill-me`](../skills/grill-me/SKILL.md) | Stress-test a plan, decision, or idea through a relentless interview. |
+| [`grilling`](../skills/grilling/SKILL.md) | Resolve a design tree one round of dependent questions at a time. |
+| [`handoff`](../skills/handoff/SKILL.md) | Compact the current conversation into a handoff document for a fresh agent. |
 | [`how`](../skills/how/SKILL.md) | Explain how a subsystem works, how execution flows, and where responsibilities belong. |
 | [`why`](../skills/why/SKILL.md) | Trace why a design, threshold, or historical decision exists using cited evidence. |
-| [`teach`](../skills/teach/SKILL.md) | Understand a change or subsystem, including how it works and why it has its current shape. |
+| [`teach`](../skills/teach/SKILL.md) | Build a stateful learning workspace with lessons, references, resources, and learning records. |
 
 ### Architecture and design / 架构与设计
 

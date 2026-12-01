@@ -26,7 +26,7 @@ The repository root is both a plugin and a marketplace. The `skills/` directory 
 - `.agents/plugins/marketplace.json` exposes the plugin to Codex.
 - `upstream/` preserves source, version, and license information, not installable skills.
 
-Keep plugin and marketplace versions consistent. The current version is `0.3.0` in each manifest.
+Keep plugin and marketplace versions consistent. The current version is `0.4.0` in each manifest.
 
 ## Validate a change
 
