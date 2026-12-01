@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "adi-skills",
-  "version": "0.4.0",
-  "description": "ADI 的个人技能库，提供需求调研、架构设计、代码验证、结构化访谈、教学、交接和文档写作技能。",
+  "version": "0.5.0",
+  "description": "ADI 的个人技能库，提供需求调研、架构设计、代码验证、结构化访谈、教学、交接、可视化解释和文档写作技能。",
   "author": {
     "name": "ADI",
     "url": "https://github.com/adi0754"
@@ -15,6 +15,8 @@
     "software-design",
     "verification",
     "technical-writing",
-    "code-review"
+    "code-review",
+    "visualization",
+    "diagrams"
   ]
 }

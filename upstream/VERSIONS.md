@@ -9,10 +9,28 @@ Track which upstream commits each ADI Skills release was compared against. An up
 | `0.2.0` | 2026-11-10 | pstack `0.15.36` at [`c742dd6`](https://github.com/cursor/plugins/commit/c742dd61706fbacc1b95f1a20b7b988cf096ce6c) | 26-skill baseline, including the statechart Windows CRLF adaptation. |
 | `0.3.0` | 2026-11-18 | pstack `0.15.43` at [`2f87c85`](https://github.com/cursor/plugins/commit/2f87c854fe3e2fcda44ca86b46ede35aad3c46b7) | Syncs `statechart` only. |
 | `0.4.0` | 2026-12-01 | pstack `0.15.50` at [`eb55343`](https://github.com/cursor/plugins/commit/eb55343ae3a4756eb49fee9367d1e870992414b4); Matt Pocock skills at [`fe3b143`](https://github.com/mattpocock/skills/commit/fe3b143d813e0d9f0b22531e4e4c5f239745d643) | Updates `unslop`; replaces `teach`; adds `grill-me`, `grilling`, and `handoff`. |
+| `0.5.0` | 2026-12-01 | HumanLayer skills snapshot [`4d69d20`](https://github.com/humanlayer/skills/commit/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329) | Adds `show-me`. |
 
-The latest checks were pstack `0.15.50` at `eb55343` and Matt Pocock skills at `fe3b143`, both dated 2026-11-30.
+The latest checks were pstack `0.15.50` at `eb55343`, Matt Pocock skills at `fe3b143`, and HumanLayer skills at `4d69d20`. `show-me` last changed at `bba9d13` on 2026-09-13.
 
-最近一次核对为 pstack `0.15.50` 的 `eb55343` 和 Matt Pocock skills 的 `fe3b143`，日期均为 2026-11-30。
+最近一次核对为 pstack `0.15.50` 的 `eb55343`、Matt Pocock skills 的 `fe3b143` 和 HumanLayer skills 的 `4d69d20`；`show-me` 最近变更为 `bba9d13`，日期为 2026-09-13。
+
+## Release 0.5.0 / 0.5.0 版本
+
+Synced / 已同步:
+
+- HumanLayer `show-me`: copied the complete skill directory from the recorded repository snapshot, including its OpenAI metadata.
+- Replaced the Claude-specific `Bash(open ...)` example with a host-neutral file-opening instruction.
+
+Trigger policy / 触发策略:
+
+- Model-invoked: the 13 `principle-*` skills, `bro`, and `grilling`.
+- Explicit invocation only: `architect`, `arena`, `blast-radius`, `grill-me`, `handoff`, `how`, `why`, `show-me`, `teach`, `statechart`, `create-formal-verification-skill`, `technical-writing`, `unslop`, `in-your-own-words`, and `ketchup`.
+
+- 允许模型自动调用：13 个 `principle-*`、`bro` 和 `grilling`。
+- 仅显式调用：`architect`、`arena`、`blast-radius`、`grill-me`、`handoff`、`how`、`why`、`show-me`、`teach`、`statechart`、`create-formal-verification-skill`、`technical-writing`、`unslop`、`in-your-own-words` 和 `ketchup`。
+
+HumanLayer 的 `show-me` 已复制完整技能目录和 OpenAI 元数据，并把 Claude 专属的打开命令改成跨客户端说明。
 
 ## Release 0.4.0 / 0.4.0 版本
 
@@ -66,6 +84,14 @@ For Matt Pocock skills:
 git clone https://github.com/mattpocock/skills.git
 git -C skills log -1 --format='%H %cs %s'
 git -C skills diff fe3b143..<new-commit> -- skills/productivity/grill-me skills/productivity/grilling skills/productivity/handoff skills/productivity/teach
+```
+
+For HumanLayer skills:
+
+```bash
+git clone https://github.com/humanlayer/skills.git humanlayer-skills
+git -C humanlayer-skills log -1 --format='%H %cs %s'
+git -C humanlayer-skills diff 4d69d20..<new-commit> -- plugins/show-me/skills/show-me
 ```
 
 Review changed paths against ADI's selected skills, update `upstream/SOURCE.md` and this ledger, then run the repository validator and installation test before publishing.

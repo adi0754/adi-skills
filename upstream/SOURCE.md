@@ -1,9 +1,10 @@
 # Upstream provenance
 
-The 29 skills in `skills/` come from two upstream projects.
+The 30 skills in `skills/` come from three upstream projects.
 
 - Cursor pstack: 25 skills, including the collection baseline and later targeted syncs.
 - Matt Pocock skills: `grill-me`, `grilling`, `handoff`, and `teach`.
+- HumanLayer skills: `show-me`.
 - Collection maintained by: [ADI](https://github.com/adi0754)
 - Per-release comparison record: [upstream version ledger](./VERSIONS.md)
 
@@ -31,7 +32,18 @@ The `unslop` `SKILL.md` matches the pstack `0.15.50` source. `statechart` remain
 
 The `grill-me` and `handoff` instructions use host-neutral wording so a client can either invoke a named skill or read its `SKILL.md` directly. The other Matt Pocock skill files match the recorded commit.
 
+## HumanLayer skills
+
+- Repository: [humanlayer/skills](https://github.com/humanlayer/skills)
+- Repository snapshot: [`4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329`](https://github.com/humanlayer/skills/commit/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329), 2026-11-01
+- `show-me` last changed: [`bba9d13ab34f0a87f1cc33df4dd196372393ddfc`](https://github.com/humanlayer/skills/commit/bba9d13ab34f0a87f1cc33df4dd196372393ddfc), 2026-09-13
+- Synced in ADI Skills `0.5.0`: `show-me`
+- Complete skill directory copied, including `agents/openai.yaml`
+
+The skill keeps HumanLayer's visual explanation workflow. ADI changed the Claude-specific `Bash(open ...)` example into a host-neutral instruction so Codex and other clients can use their own file-opening command.
+
 ## Licenses
 
 - Cursor pstack: MIT, copyright 2026 Lauren Tan. Preserved in [LICENSE](../LICENSE) and [upstream/LICENSE](./LICENSE).
 - Matt Pocock skills: MIT, copyright 2026 Matt Pocock. Preserved in [upstream/LICENSE-MATT-POCOCK](./LICENSE-MATT-POCOCK).
+- HumanLayer skills: MIT, copyright 2026 HumanLayer. Preserved in [upstream/LICENSE-HUMANLAYER](./LICENSE-HUMANLAYER).

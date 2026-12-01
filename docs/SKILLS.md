@@ -53,5 +53,6 @@ Use the name to select a skill during installation or invocation. Each link open
 | [`bro`](../skills/bro/SKILL.md) | Restate the last answer in plain language without jargon. |
 | [`in-your-own-words`](../skills/in-your-own-words/SKILL.md) | Have the agent restate your goal and the problem before work begins. |
 | [`ketchup`](../skills/ketchup/SKILL.md) | Catch up on changes since your last message and every decision waiting for you. |
+| [`show-me`](../skills/show-me/SKILL.md) | Explain the current topic with concise diagrams, code-shape sketches, diffs, or focused HTML artifacts. |
 | [`technical-writing`](../skills/technical-writing/SKILL.md) | Write or review READMEs, design documents, RFCs, and commit messages. |
 | [`unslop`](../skills/unslop/SKILL.md) | Remove AI writing patterns, filler, and vague language from documents. |

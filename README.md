@@ -8,20 +8,20 @@
 <p align="center">先理解，再验证。ADI 精选的 Agent Skills。</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/skills-29-5B5CE2" alt="29 skills" />
+  <img src="https://img.shields.io/badge/skills-30-5B5CE2" alt="30 skills" />
   <img src="https://img.shields.io/badge/install-skills.sh%20%7C%20Claude%20%7C%20Codex-181818" alt="Install with skills.sh, Claude, or Codex" />
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-2E7D32" alt="MIT license" /></a>
 </p>
 
-A curated collection for code investigation, design, verification, technical communication, structured thinking, handoff, and stateful learning. ADI selects each skill and keeps the installation simple.
+A curated collection for code investigation, design, verification, technical communication, visual explanation, structured thinking, handoff, and stateful learning. ADI selects each skill and keeps the installation simple.
 
-ADI 精选的代码调研、方案设计、行为验证、技术沟通、结构化思考、会话交接和持续学习技能。按需挑选，或一次安装整套。
+ADI 精选的代码调研、方案设计、行为验证、技术沟通、可视化解释、结构化思考、会话交接和持续学习技能。按需挑选，或一次安装整套。
 
 ## Installation / 安装
 
-Pick one method per agent. Plugins include all 29 skills. Use skills.sh to choose individual skills and their dependencies.
+Pick one method per agent. Plugins include all 30 skills. Use skills.sh to choose individual skills and their dependencies.
 
-每个客户端选择一种安装方式。插件包含全部 29 个技能；按需挑选时使用 skills.sh，并同时安装相关依赖。
+每个客户端选择一种安装方式。插件包含全部 30 个技能；按需挑选时使用 skills.sh，并同时安装相关依赖。
 
 ### skills.sh / 全局安装
 
@@ -123,6 +123,7 @@ Codex 会在启动时更新插件。安装后重启 Codex，再新建任务。
 | [`bro`](./skills/bro/SKILL.md) | 需要把上一条技术回答改成直白、无术语的大白话。 |
 | [`in-your-own-words`](./skills/in-your-own-words/SKILL.md) | 开始任务前，需要 AI 复述目标和问题以暴露理解偏差。 |
 | [`ketchup`](./skills/ketchup/SKILL.md) | 离开一段时间后，需要知道发生了什么，以及哪些决定仍在等你。 |
+| [`show-me`](./skills/show-me/SKILL.md) | 需要把当前话题画成流程图、结构图、调用树、diff 或聚焦的 HTML 图解。 |
 | [`technical-writing`](./skills/technical-writing/SKILL.md) | 编写或审查 README、技术方案、RFC、提交说明等文档。 |
 | [`unslop`](./skills/unslop/SKILL.md) | 需要去掉文档里的 AI 腔、套话和模糊表达。 |
 
@@ -150,10 +151,10 @@ Add each new skill under `skills/<skill-name>/SKILL.md`. See [the contribution g
 
 ## Source and license / 来源与许可
 
-The collection combines selected skills from [Cursor's pstack](https://github.com/cursor/plugins/tree/main/pstack) with productivity skills from [Matt Pocock's skills](https://github.com/mattpocock/skills). ADI selected and adapted them for this collection. See [upstream provenance](./upstream/SOURCE.md) for source commits and local adaptations, and [the version ledger](./upstream/VERSIONS.md) for each release's synced skills and deferred changes.
+The collection combines selected skills from [Cursor's pstack](https://github.com/cursor/plugins/tree/main/pstack), productivity skills from [Matt Pocock's skills](https://github.com/mattpocock/skills), and visual explanation from [HumanLayer's skills](https://github.com/humanlayer/skills). ADI selected and adapted them for this collection. See [upstream provenance](./upstream/SOURCE.md) for source commits and local adaptations, and [the version ledger](./upstream/VERSIONS.md) for each release's synced skills and deferred changes.
 
-本集合由 ADI 从 [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack) 和 [Matt Pocock skills](https://github.com/mattpocock/skills) 精选并适配。源提交及本地调整见[上游来源说明](./upstream/SOURCE.md)；每个版本的同步技能和暂缓项见[上游版本台账](./upstream/VERSIONS.md)。
+本集合由 ADI 从 [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack)、[Matt Pocock skills](https://github.com/mattpocock/skills) 和 [HumanLayer skills](https://github.com/humanlayer/skills) 精选并适配。源提交及本地调整见[上游来源说明](./upstream/SOURCE.md)；每个版本的同步技能和暂缓项见[上游版本台账](./upstream/VERSIONS.md)。
 
-The Cursor pstack MIT license is preserved in [LICENSE](./LICENSE). The Matt Pocock MIT license is preserved in [upstream/LICENSE-MATT-POCOCK](./upstream/LICENSE-MATT-POCOCK).
+The Cursor pstack MIT license is preserved in [LICENSE](./LICENSE). The Matt Pocock and HumanLayer MIT licenses are preserved under [upstream](./upstream).
 
-[LICENSE](./LICENSE) 保留了 Cursor pstack 的 MIT 许可证及版权声明；[upstream/LICENSE-MATT-POCOCK](./upstream/LICENSE-MATT-POCOCK) 保留了 Matt Pocock 的许可证及版权声明。
+[LICENSE](./LICENSE) 保留了 Cursor pstack 的 MIT 许可证及版权声明；[upstream](./upstream) 保留了 Matt Pocock 和 HumanLayer 的许可证及版权声明。
